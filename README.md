@@ -1,45 +1,42 @@
 # Kratos
 
-Embodied robotics, autopilot, swarm control, and tactical wargaming repository index. Designed to pair with `All-in-One` via `kratos-all-in-one`.
+Embodied robotics, autopilot, swarm control, and tactical wargaming repository index paired with [All-in-One](https://github.com/Mr-Nobody-Anonymous/All-in-One) inside [kratos-all-in-one](https://github.com/Mr-Nobody-Anonymous/kratos-all-in-one).
 
-All 20 upstream repositories are pinned as Git submodules by exact commit SHA so cloning this index stays lightweight and reproducible.
+All 20 upstream repositories below are pinned as Git submodules by exact commit SHA so cloning stays lightweight.
 
-## Repositories (20)
+## Cloned repositories and source contents (20)
 
-| Repository | Category | Footprint | Local clone state | Purpose |
+| Cloned repository | Unified tool name | AI plane | Source directories and modules | Role and notes |
 |---|---|---|---|---|
-| `AirSim` | `simulation_3d` | `heavy` | `complete` | Unreal/Unity drone and car simulator with MAVLink, PythonClient, and ROS/ROS2 bridges |
-| `ardupilot` | `autopilot` | `heavy` | `complete` | ArduCopter, ArduPlane, Rover, ArduSub, and SITL autopilot firmware |
-| `ardupilot_gazebo` | `simulation_3d` | `medium` | `complete` | Gazebo Garden/Harmonic/Ionic/Jetty plugin for ArduPilot SITL |
-| `DroneSwarmGPT` | `embodied_llm` | `medium` | `untrained_skeleton` | PyTorch MultiModalEncoder, DroneTransformer, and DroneController skeleton (untrained weights, no MAVLink bridge) |
-| `embodied-drone-agents` | `embodied_llm` | `light` | `complete` | AutoGen DroneControlAgent with MAVSDK skills for PX4 Gazebo SITL |
-| `generative_agents` | `social_sim` | `medium` | `incomplete_clone` | Smallville generative agents repo (local clone missing reverie/ backend; environment/ present) |
-| `linorobot2` | `ros2_robotics` | `medium` | `complete` | ROS 2 Jazzy mobile robot stack (2WD, 4WD, Mecanum) with SLAM Toolbox and Nav2 |
-| `LLM-Based-mobile-robot-path-planning` | `embodied_llm` | `light` | `legacy_ros1` | ROS 1 TurtleBot3 Gazebo waypoint planner using Ollama and voice commands |
-| `MSx` | `hardware_docs` | `tiny` | `docs_only` | Mobile Suppression Experimental 2.4GHz ECM platform docs (firmware lives in external 2K-GH/GDx and 2K-GH/Jx) |
-| `multi-agentic-drone` | `swarm_sim` | `light` | `complete` | 2D grid drone swarm sim with GPT-4o CentralStrategist, DroneAgent, fog-of-war, battery, and HSS threats |
-| `navigation2` | `ros2_robotics` | `heavy` | `complete` | ROS 2 Nav2 autonomous navigation stack (costmaps, planners, behavior trees, collision monitor) |
-| `panopticon` | `wargame_sim` | `light` | `complete` | BLADE web military simulation platform with Gymnasium environment, scenarios, and missions |
-| `PX4-Autopilot` | `autopilot` | `heavy` | `complete` | PX4 autopilot stack with uORB/DDS middleware and Gazebo SITL |
-| `ray` | `distributed_compute` | `heavy` | `incomplete_clone` | Ray Core/Train/Tune/RLlib/Serve framework (local clone is partial; prefer pip install ray) |
-| `rbot` | `ros2_robotics` | `medium` | `complete` | ROS 2 Jazzy and Gazebo Harmonic AMR simulation stack combining ros2_control, SLAM, and Nav2 |
-| `ros2_control` | `ros2_robotics` | `medium` | `complete` | ROS 2 real-time hardware abstraction and controller manager |
-| `SMART-LLM` | `embodied_llm` | `light` | `complete` | Multi-robot LLM task decomposition, coalition formation, and task allocation for AI2-THOR |
-| `snowglobe` | `wargame_sim` | `light` | `complete` | IQT Labs LLM open-ended text wargame engine with Control, Player, and RAG tools |
-| `WarAgent` | `wargame_sim` | `light` | `working_tree_deleted` | Historical conflict multi-agent simulation (local working tree deleted; restore with git checkout -- .) |
-| `WargamesAI` | `wargame_sim` | `light` | `complete` | LLM wargaming toolkit with GameRunner, Umpire, PDF persona extraction, and dice/card rules |
+| [PX4-Autopilot](https://github.com/PX4/PX4-Autopilot) | `px4_autopilot` | `plane_0_control` | `src`, `msg`, `srv`, `boards`, `launch`, `Tools` | uORB/DDS autopilot stack, flight controllers, and Gazebo SITL |
+| [ardupilot](https://github.com/ArduPilot/ardupilot) | `ardupilot_sitl` | `plane_0_control` | `ArduCopter`, `ArduPlane`, `Rover`, `ArduSub`, `libraries`, `Tools` | ArduCopter, ArduPlane, Rover, ArduSub, AntennaTracker, and Blimp autopilot firmware/SITL |
+| [ardupilot_gazebo](https://github.com/ArduPilot/ardupilot_gazebo) | `ardupilot_gazebo_sim` | `plane_1_simulation` | `src`, `include`, `models`, `worlds`, `config` | Gazebo Garden/Harmonic/Ionic/Jetty plugin, worlds, and vehicle models for ArduPilot SITL |
+| [AirSim](https://github.com/microsoft/AirSim) | `airsim_sim` | `plane_1_simulation` | `AirLib`, `MavLinkCom`, `PythonClient`, `DroneServer`, `ros`, `ros2`, `Unreal`, `Unity` | Unreal/Unity simulator with AirLib, MavLinkCom, PythonClient, and ROS/ROS2 bridges |
+| [ros2_control](https://github.com/ros-controls/ros2_control) | `ros2_control_hw` | `plane_0_control` | `controller_manager`, `hardware_interface`, `controller_interface`, `joint_limits`, `ros2controlcli` | ROS 2 hardware_interface, controller_manager, joint_limits, and transmission_interface |
+| [navigation2](https://github.com/ros-navigation/navigation2) | `nav2_stack` | `plane_0_control` | `nav2_bt_navigator`, `nav2_planner`, `nav2_mppi_controller`, `nav2_costmap_2d`, `nav2_collision_monitor`, `nav2_simple_commander` | ROS 2 Nav2 planners, MPPI/DWB/RPP controllers, costmap_2d, BT navigator, and collision_monitor |
+| [linorobot2](https://github.com/linorobot/linorobot2) | `linorobot2_amr` | `plane_0_control` | `linorobot2_base`, `linorobot2_bringup`, `linorobot2_description`, `linorobot2_gazebo`, `linorobot2_navigation` | ROS 2 Jazzy 2WD/4WD/Mecanum robot description, bringup, Gazebo, and Nav2 SLAM stack |
+| [rbot](https://github.com/rlxai/rbot) | `rbot_amr_sim` | `plane_1_simulation` | `src`, `maps`, `scripts`, `docker`, `tests` | ROS 2 Jazzy and Gazebo Harmonic AMR simulation stack with maps and ros2_control |
+| [embodied-drone-agents](https://github.com/EmergenceAI/embodied-drone-agents) | `mavsdk_drone_agent` | `plane_3_runtime_embodied` | `Agent-Drone/main.py`, `Agent-Drone/agent_d/drone_control_agent.py`, `Agent-Drone/agent_d/skills`, `InitialAgent-D` | AutoGen DroneControlAgent with MAVSDK skills (takeoff, fly_to, circle, follow_me, RTL) |
+| [LLM-Based-mobile-robot-path-planning](https://github.com/DC1one/LLM-Based-mobile-robot-path-planning) | `llm_mobile_waypoint_planner` | `plane_3_runtime_embodied` | `turtlebot3_description`, `turtlebot3_simulations/turtlebot3_gazebo/scripts`, `turtlebot3_simulations/turtlebot3_gazebo/launch` | Ollama + voice-command waypoint planner (llm_path_planner.py, waypoint_executor.py) for TurtleBot3 (Legacy ROS 1 code; adapt llm_path_planner.py prompt/waypoint logic into ROS 2 Nav2.) |
+| [multi-agentic-drone](https://github.com/yunyus/multi-agentic-drone) | `swarm_strategist_sim` | `plane_3_runtime_embodied` | `main.py`, `central_strategist.py`, `drone_agent.py`, `simulation_engine.py`, `grid.py`, `missile_system.py` | CentralStrategist + DroneAgent 2D grid sim with fog-of-war, battery, missiles, and HSS threats |
+| [SMART-LLM](https://github.com/SMARTlab-Purdue/SMART-LLM) | `smart_llm_coalition` | `plane_3_runtime_embodied` | `scripts/run_llm.py`, `scripts/execute_plan.py`, `resources/robots.py`, `data` | Multi-robot LLM task decomposition, coalition formation, and task allocation in AI2-THOR |
+| [DroneSwarmGPT](https://github.com/The-Swarm-Corporation/DroneSwarmGPT) | `droneswarm_neural_head` | `plane_3_runtime_embodied` | `drone_swarm_gpt/main.py`, `drone_swarm_gpt/multi_stream_encoder.py`, `example.py` | PyTorch MultiModalEncoder, DroneTransformer, and DroneController formation/clamp module (Untrained PyTorch model skeleton; train in sim before live use.) |
+| [MSx](https://github.com/2K-GH/MSx) | `msx_hardware_bridge` | `plane_0_control` | `README.md`, `pictures` | 2.4GHz ECM hardware architecture overview referencing external ESP32-CAM/Arduino/nRF24L01+ repos (Docs-only repo; actual firmware lives in external 2K-GH/GDx and 2K-GH/Jx.) |
+| [panopticon](https://github.com/Panopticon-AI-team/panopticon) | `panopticon_blade_env` | `plane_1_simulation` | `gym/blade/envs/blade.py`, `gym/blade/Game.py`, `gym/blade/mission`, `gym/blade/units`, `client` | BLADE OpenAI Gymnasium military sim (Game, Scenario, Doctrine, PatrolMission, StrikeMission) |
+| [snowglobe](https://github.com/IQTLabs/snowglobe) | `snowglobe_wargame` | `plane_1_simulation` | `src/llm_snowglobe/core/control.py`, `src/llm_snowglobe/core/player.py`, `src/llm_snowglobe/tools/rag.py`, `examples` | IQT Labs LLM open-ended text wargame engine (Control, Player, Intelligent, RAG, terminal UI) |
+| [WargamesAI](https://github.com/user1342/WargamesAI) | `wargames_ai_umpire` | `plane_1_simulation` | `WargamesAI/agents/agent.py`, `WargamesAI/coordination/game_runner.py`, `WargamesAI/coordination/umpire.py`, `WargamesAI/utils/easyRAG.py` | LLM wargaming toolkit (GameRunner, Umpire, StoryTeller, Agent, easyRAG, PDF persona tools) |
+| [WarAgent](https://github.com/agiresearch/WarAgent) | `waragent_conflict_sim` | `plane_1_simulation` | `src/main.py`, `src/building_blocks`, `src/history_setting`, `src/prompt` | Historical multi-agent conflict simulation (WWI, WWII, Warring States profiles and board/stick) (Local Desktop clone working tree deleted; restore with git checkout -- .) |
+| [generative_agents](https://github.com/joonspk-research/generative_agents) | `generative_agents_sim` | `plane_5_evolution_memory` | `environment/frontend_server/manage.py`, `environment/frontend_server/static_dirs`, `environment/frontend_server/storage` | Smallville town simulation frontend and memory/reflection/planning architecture (Local Desktop clone missing reverie/ backend; environment/ present.) |
+| [ray](https://github.com/ray-project/ray) | `ray_cluster` | `plane_4_orchestration` | `python/ray`, `cpp`, `doc`, `docker` | Distributed Core, Data, Train, Tune, RLlib, and Serve compute runtime (Local Desktop clone partial; install ray wheel or re-clone cleanly.) |
 
 ## Selective checkout (low disk and RAM)
 
-Avoid initializing every heavy submodule at once on constrained machines:
+Initialize only the submodules you need instead of pulling several gigabytes at once:
 
 ```bash
-# Clone the index only (tiny download)
 git clone https://github.com/Mr-Nobody-Anonymous/Kratos.git
 cd Kratos
-
-# Initialize only the modules you need
-git submodule update --init --depth 1 <repo-name>
+python scripts/init_selected.py wargame_sim
 ```
 
-Check `repos.manifest.json` for upstream URLs, pinned commits, resource footprints, and notes on incomplete or docs-only repositories.
+See `repos.manifest.json` for pinned commit SHAs, resource footprints, and notes on incomplete or docs-only repositories (`WarAgent`, `generative_agents`, `ray`, `MSx`, `DroneSwarmGPT`).
