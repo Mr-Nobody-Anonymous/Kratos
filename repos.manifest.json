@@ -1,0 +1,226 @@
+{
+  "repository": "Kratos",
+  "count": 20,
+  "submodules": [
+    {
+      "name": "AirSim",
+      "path": "AirSim",
+      "url": "https://github.com/microsoft/AirSim",
+      "branch": "main",
+      "commit": "d109f0dc25d4ae425eca7b279da33df5f5fcb42e",
+      "category": "simulation_3d",
+      "footprint": "heavy",
+      "local_status": "complete",
+      "description": "Unreal/Unity drone and car simulator with MAVLink, PythonClient, and ROS/ROS2 bridges"
+    },
+    {
+      "name": "ardupilot",
+      "path": "ardupilot",
+      "url": "https://github.com/ArduPilot/ardupilot",
+      "branch": "master",
+      "commit": "cee87141ce87514838df491e2ac4780d85b08fb3",
+      "category": "autopilot",
+      "footprint": "heavy",
+      "local_status": "complete",
+      "description": "ArduCopter, ArduPlane, Rover, ArduSub, and SITL autopilot firmware"
+    },
+    {
+      "name": "ardupilot_gazebo",
+      "path": "ardupilot_gazebo",
+      "url": "https://github.com/ArduPilot/ardupilot_gazebo",
+      "branch": "main",
+      "commit": "082a0fe231f6e63bc8d1598f1cba461d9e2ea7f5",
+      "category": "simulation_3d",
+      "footprint": "medium",
+      "local_status": "complete",
+      "description": "Gazebo Garden/Harmonic/Ionic/Jetty plugin for ArduPilot SITL"
+    },
+    {
+      "name": "DroneSwarmGPT",
+      "path": "DroneSwarmGPT",
+      "url": "https://github.com/The-Swarm-Corporation/DroneSwarmGPT",
+      "branch": "main",
+      "commit": "8f57024e5cbcc06765e92a085a36b945b1f743cb",
+      "category": "embodied_llm",
+      "footprint": "medium",
+      "local_status": "untrained_skeleton",
+      "description": "PyTorch MultiModalEncoder, DroneTransformer, and DroneController skeleton (untrained weights, no MAVLink bridge)"
+    },
+    {
+      "name": "embodied-drone-agents",
+      "path": "embodied-drone-agents",
+      "url": "https://github.com/EmergenceAI/embodied-drone-agents",
+      "branch": "main",
+      "commit": "3398548f558e15a85510dc76c664381b340715e9",
+      "category": "embodied_llm",
+      "footprint": "light",
+      "local_status": "complete",
+      "description": "AutoGen DroneControlAgent with MAVSDK skills for PX4 Gazebo SITL"
+    },
+    {
+      "name": "generative_agents",
+      "path": "generative_agents",
+      "url": "https://github.com/joonspk-research/generative_agents",
+      "branch": "main",
+      "commit": "fe05a71d3e4ed7d10bf68aa4eda6dd995ec070f4",
+      "category": "social_sim",
+      "footprint": "medium",
+      "local_status": "incomplete_clone",
+      "description": "Smallville generative agents repo (local clone missing reverie/ backend; environment/ present)"
+    },
+    {
+      "name": "linorobot2",
+      "path": "linorobot2",
+      "url": "https://github.com/linorobot/linorobot2",
+      "branch": "jazzy",
+      "commit": "b96aa42fbfa4390a77e0aab90935fe55d66d04ba",
+      "category": "ros2_robotics",
+      "footprint": "medium",
+      "local_status": "complete",
+      "description": "ROS 2 Jazzy mobile robot stack (2WD, 4WD, Mecanum) with SLAM Toolbox and Nav2"
+    },
+    {
+      "name": "LLM-Based-mobile-robot-path-planning",
+      "path": "LLM-Based-mobile-robot-path-planning",
+      "url": "https://github.com/DC1one/LLM-Based-mobile-robot-path-planning",
+      "branch": "main",
+      "commit": "587226510baee8ded0a5b217ed35204b4cf77ecf",
+      "category": "embodied_llm",
+      "footprint": "light",
+      "local_status": "legacy_ros1",
+      "description": "ROS 1 TurtleBot3 Gazebo waypoint planner using Ollama and voice commands"
+    },
+    {
+      "name": "MSx",
+      "path": "MSx",
+      "url": "https://github.com/2K-GH/MSx",
+      "branch": "main",
+      "commit": "accbb29f4c7b5bfd50958ead9d9429562a424a85",
+      "category": "hardware_docs",
+      "footprint": "tiny",
+      "local_status": "docs_only",
+      "description": "Mobile Suppression Experimental 2.4GHz ECM platform docs (firmware lives in external 2K-GH/GDx and 2K-GH/Jx)"
+    },
+    {
+      "name": "multi-agentic-drone",
+      "path": "multi-agentic-drone",
+      "url": "https://github.com/yunyus/multi-agentic-drone",
+      "branch": "main",
+      "commit": "45e9ab005fe0af0de6f406df6136dc4db846b2b8",
+      "category": "swarm_sim",
+      "footprint": "light",
+      "local_status": "complete",
+      "description": "2D grid drone swarm sim with GPT-4o CentralStrategist, DroneAgent, fog-of-war, battery, and HSS threats"
+    },
+    {
+      "name": "navigation2",
+      "path": "navigation2",
+      "url": "https://github.com/ros-navigation/navigation2",
+      "branch": "main",
+      "commit": "ea95cc394348ba184ea862d70cf98a0e0883a1ff",
+      "category": "ros2_robotics",
+      "footprint": "heavy",
+      "local_status": "complete",
+      "description": "ROS 2 Nav2 autonomous navigation stack (costmaps, planners, behavior trees, collision monitor)"
+    },
+    {
+      "name": "panopticon",
+      "path": "panopticon",
+      "url": "https://github.com/Panopticon-AI-team/panopticon",
+      "branch": "main",
+      "commit": "b4cc6590670f8a7333715b6f3884ed725d506d05",
+      "category": "wargame_sim",
+      "footprint": "light",
+      "local_status": "complete",
+      "description": "BLADE web military simulation platform with Gymnasium environment, scenarios, and missions"
+    },
+    {
+      "name": "PX4-Autopilot",
+      "path": "PX4-Autopilot",
+      "url": "https://github.com/PX4/PX4-Autopilot",
+      "branch": "main",
+      "commit": "a4b011799ce91403c97f34b88d42e5ec856ec742",
+      "category": "autopilot",
+      "footprint": "heavy",
+      "local_status": "complete",
+      "description": "PX4 autopilot stack with uORB/DDS middleware and Gazebo SITL"
+    },
+    {
+      "name": "ray",
+      "path": "ray",
+      "url": "https://github.com/ray-project/ray",
+      "branch": "master",
+      "commit": "691a177adb0e2974bf956bf3db44ff50e382dfc9",
+      "category": "distributed_compute",
+      "footprint": "heavy",
+      "local_status": "incomplete_clone",
+      "description": "Ray Core/Train/Tune/RLlib/Serve framework (local clone is partial; prefer pip install ray)"
+    },
+    {
+      "name": "rbot",
+      "path": "rbot",
+      "url": "https://github.com/rlxai/rbot",
+      "branch": "main",
+      "commit": "47af3fc3780bd582837f48ce3785d3d68834a1b7",
+      "category": "ros2_robotics",
+      "footprint": "medium",
+      "local_status": "complete",
+      "description": "ROS 2 Jazzy and Gazebo Harmonic AMR simulation stack combining ros2_control, SLAM, and Nav2"
+    },
+    {
+      "name": "ros2_control",
+      "path": "ros2_control",
+      "url": "https://github.com/ros-controls/ros2_control",
+      "branch": "master",
+      "commit": "4052b56d53bdcb562653935255d118f203398b22",
+      "category": "ros2_robotics",
+      "footprint": "medium",
+      "local_status": "complete",
+      "description": "ROS 2 real-time hardware abstraction and controller manager"
+    },
+    {
+      "name": "SMART-LLM",
+      "path": "SMART-LLM",
+      "url": "https://github.com/SMARTlab-Purdue/SMART-LLM",
+      "branch": "master",
+      "commit": "be42930050f7d4d8f2fad027aff14a699c3300aa",
+      "category": "embodied_llm",
+      "footprint": "light",
+      "local_status": "complete",
+      "description": "Multi-robot LLM task decomposition, coalition formation, and task allocation for AI2-THOR"
+    },
+    {
+      "name": "snowglobe",
+      "path": "snowglobe",
+      "url": "https://github.com/IQTLabs/snowglobe",
+      "branch": "main",
+      "commit": "5af669caa68747cb8684989b8c3cb629e68a41d5",
+      "category": "wargame_sim",
+      "footprint": "light",
+      "local_status": "complete",
+      "description": "IQT Labs LLM open-ended text wargame engine with Control, Player, and RAG tools"
+    },
+    {
+      "name": "WarAgent",
+      "path": "WarAgent",
+      "url": "https://github.com/agiresearch/WarAgent",
+      "branch": "main",
+      "commit": "267267756fb80180cc68e14a37c0e668e3c00c91",
+      "category": "wargame_sim",
+      "footprint": "light",
+      "local_status": "working_tree_deleted",
+      "description": "Historical conflict multi-agent simulation (local working tree deleted; restore with git checkout -- .)"
+    },
+    {
+      "name": "WargamesAI",
+      "path": "WargamesAI",
+      "url": "https://github.com/user1342/WargamesAI",
+      "branch": "main",
+      "commit": "22a7802fcb5c8113585831acfaa8c4fbb6fdffb2",
+      "category": "wargame_sim",
+      "footprint": "light",
+      "local_status": "complete",
+      "description": "LLM wargaming toolkit with GameRunner, Umpire, PDF persona extraction, and dice/card rules"
+    }
+  ]
+}
