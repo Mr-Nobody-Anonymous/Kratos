@@ -1,37 +1,68 @@
-# Kratos
+# Kratos: Autonomous Systems, Wargaming, and Tactical Control Stack
 
-Standalone embodied robotics, autopilot, swarm control, and tactical simulation package (`kratos-embodied`) containing the full source trees of all 20 cloned repositories under `<repo_name>/`.
+`Kratos` (`kratos-embodied`) organizes 20 open-source autopilot, ROS 2 robotics, 3D simulator, swarm coordination, and operational wargaming repositories into one installable command-and-control suite. Modeled conceptually on modern defense autonomy and operational decision platforms (such as Lattice-style multi-domain sensor-to-tasking coordination and Gotham-style mission wargaming and world modeling), `Kratos` routes high-level mission intent through simulation, threat-aware coalition planning, and strict human-in-the-loop safety gates before any flight or ground actuator receives a command.
 
-Pairs with [All-in-One](https://github.com/Mr-Nobody-Anonymous/All-in-One) inside [kratos-all-in-one](https://github.com/Mr-Nobody-Anonymous/kratos-all-in-one), or installs and runs by itself.
+Pairs with [All-in-One](https://github.com/Mr-Nobody-Anonymous/All-in-One) inside [kratos-all-in-one](https://github.com/Mr-Nobody-Anonymous/kratos-all-in-one), or installs and runs standalone.
+
+## System architecture
+
+```
++-------------------------------------------------------------------+
+| COMMAND, WARGAMING & MISSION MODELING                             |
+| panopticon (BLADE Gym) | snowglobe | WargamesAI | WarAgent        |
+| generative_agents | ray (distributed scenario rollouts)           |
++---------------------------------^---------------------------------+
+                                  | Scenario evals & coalition tasks
++---------------------------------v---------------------------------+
+| SWARM TASKING & HUMAN-GATED SAFETY (SafetyGate)                   |
+| SMART-LLM (coalitions) | multi-agentic-drone (HSS/battery risk)   |
+| DroneSwarmGPT (neural head) | embodied-drone-agents (MAVSDK)      |
+| -> Clamps velocity, altitude delta, step distance & blocks live   |
+|    kinetic actions unless explicitly approved                     |
++---------------------------------^---------------------------------+
+                                  | MAVLink / DDS / ROS 2 topics
++---------------------------------v---------------------------------+
+| DETERMINISTIC AUTOPILOTS, SIMULATORS & GROUND ROBOTICS            |
+| PX4-Autopilot | ardupilot | ardupilot_gazebo | AirSim             |
+| navigation2 | ros2_control | linorobot2 | rbot | MSx (hardware)   |
++-------------------------------------------------------------------+
+```
+
+## Safety defaults and honest hardware status
+
+- **Simulation-first and HITL-gated**: `config/kratos.low_ram.json` ships with `simulation_only: true` and `require_hitl_for_kinetic: true`. When `simulation_only` is disabled, `SafetyGate` blocks kinetic actions (`arm`, `takeoff`, `land`, `fly_to`, `set_velocity`, `circle_a_point`, `follow_me`, `hardware_effect`) without explicit operator approval and clamps motion parameters (`max_velocity_mps: 2.0`, `max_altitude_delta_m: 3.0`, `max_position_step_m: 25.0`).
+- **Scope of included clones**: `DroneSwarmGPT` contains an untrained PyTorch model skeleton (`MultiModalEncoder`, `DroneTransformer`, `DroneController`) that requires simulator training before live inference. `MSx` is documentation-only and links to external firmware repositories (`2K-GH/GDx` and `2K-GH/Jx`). `LLM-Based-mobile-robot-path-planning` targets legacy ROS 1 and is structured here to be adapted into ROS 2 `navigation2`. `generative_agents` contains `environment/` without `reverie/`, and `ray` is a partial clone (install `ray` via pip for cluster runs).
 
 ## Install and run standalone
 
 ```bash
 git clone https://github.com/Mr-Nobody-Anonymous/Kratos.git
 cd Kratos
-pip install --no-deps -e .    # or run ./install.sh / ./install.ps1
+pip install --no-deps -e .    # or ./install.sh / ./install.ps1
 
-# Run unit tests (pure Python 3.10+ stdlib)
+# Verify catalog, safety gate, and coalition planner (pure Python 3.10+ stdlib)
 python -m unittest discover -s tests -v
 
 # List all 20 repositories and callable tools
 kratos catalog
 kratos tools
 
-# Inspect any repository tool and plan a safe mission
+# Inspect any repository tool or plan a bounded mission
 kratos invoke --tool mavsdk_drone_agent --action inspect
-kratos plan --mission "Survey northern valley"
+kratos invoke --tool panopticon_blade_env --action inspect
+kratos plan --mission "Recon northern ridge with low-battery RTB guard"
 
 # Start the stdio MCP server (20 repo tools + kratos_plan_mission)
 kratos mcp
 ```
 
-To clone on a low-disk machine without downloading all 1.9 GB of upstream source trees locally, use Git sparse checkout:
+For low-disk machines (~1.92 GB source trees), clone sparsely and check out only the stacks you need:
 
 ```bash
 git clone --filter=blob:none --sparse https://github.com/Mr-Nobody-Anonymous/Kratos.git
 cd Kratos
 git sparse-checkout set src tests config scripts .github pyproject.toml README.md install.ps1 install.sh
+python scripts/init_selected.py wargame_sim
 ```
 
 ## Included source repositories (20)
