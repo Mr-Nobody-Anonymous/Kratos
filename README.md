@@ -1,12 +1,42 @@
 # Kratos
 
-Embodied robotics, autopilot, swarm control, and tactical wargaming repository index paired with [All-in-One](https://github.com/Mr-Nobody-Anonymous/All-in-One) inside [kratos-all-in-one](https://github.com/Mr-Nobody-Anonymous/kratos-all-in-one).
+Standalone embodied robotics, autopilot, swarm control, and tactical simulation package (`kratos-embodied`) containing the full source trees of all 20 cloned repositories under `<repo_name>/`.
 
-All 20 upstream repositories below are pinned as Git submodules by exact commit SHA so cloning stays lightweight.
+Pairs with [All-in-One](https://github.com/Mr-Nobody-Anonymous/All-in-One) inside [kratos-all-in-one](https://github.com/Mr-Nobody-Anonymous/kratos-all-in-one), or installs and runs by itself.
 
-## Cloned repositories and source contents (20)
+## Install and run standalone
 
-| Cloned repository | Unified tool name | AI plane | Source directories and modules | Role and notes |
+```bash
+git clone https://github.com/Mr-Nobody-Anonymous/Kratos.git
+cd Kratos
+pip install --no-deps -e .    # or run ./install.sh / ./install.ps1
+
+# Run unit tests (pure Python 3.10+ stdlib)
+python -m unittest discover -s tests -v
+
+# List all 20 repositories and callable tools
+kratos catalog
+kratos tools
+
+# Inspect any repository tool and plan a safe mission
+kratos invoke --tool mavsdk_drone_agent --action inspect
+kratos plan --mission "Survey northern valley"
+
+# Start the stdio MCP server (20 repo tools + kratos_plan_mission)
+kratos mcp
+```
+
+To clone on a low-disk machine without downloading all 1.9 GB of upstream source trees locally, use Git sparse checkout:
+
+```bash
+git clone --filter=blob:none --sparse https://github.com/Mr-Nobody-Anonymous/Kratos.git
+cd Kratos
+git sparse-checkout set src tests config scripts .github pyproject.toml README.md install.ps1 install.sh
+```
+
+## Included source repositories (20)
+
+| Cloned repository | Tool name | AI plane | Source directories and modules | Role and notes |
 |---|---|---|---|---|
 | [PX4-Autopilot](https://github.com/PX4/PX4-Autopilot) | `px4_autopilot` | `plane_0_control` | `src`, `msg`, `srv`, `boards`, `launch`, `Tools` | uORB/DDS autopilot stack, flight controllers, and Gazebo SITL |
 | [ardupilot](https://github.com/ArduPilot/ardupilot) | `ardupilot_sitl` | `plane_0_control` | `ArduCopter`, `ArduPlane`, `Rover`, `ArduSub`, `libraries`, `Tools` | ArduCopter, ArduPlane, Rover, ArduSub, AntennaTracker, and Blimp autopilot firmware/SITL |
@@ -28,15 +58,3 @@ All 20 upstream repositories below are pinned as Git submodules by exact commit 
 | [WarAgent](https://github.com/agiresearch/WarAgent) | `waragent_conflict_sim` | `plane_1_simulation` | `src/main.py`, `src/building_blocks`, `src/history_setting`, `src/prompt` | Historical multi-agent conflict simulation (WWI, WWII, Warring States profiles and board/stick) (Local Desktop clone working tree deleted; restore with git checkout -- .) |
 | [generative_agents](https://github.com/joonspk-research/generative_agents) | `generative_agents_sim` | `plane_5_evolution_memory` | `environment/frontend_server/manage.py`, `environment/frontend_server/static_dirs`, `environment/frontend_server/storage` | Smallville town simulation frontend and memory/reflection/planning architecture (Local Desktop clone missing reverie/ backend; environment/ present.) |
 | [ray](https://github.com/ray-project/ray) | `ray_cluster` | `plane_4_orchestration` | `python/ray`, `cpp`, `doc`, `docker` | Distributed Core, Data, Train, Tune, RLlib, and Serve compute runtime (Local Desktop clone partial; install ray wheel or re-clone cleanly.) |
-
-## Selective checkout (low disk and RAM)
-
-Initialize only the submodules you need instead of pulling several gigabytes at once:
-
-```bash
-git clone https://github.com/Mr-Nobody-Anonymous/Kratos.git
-cd Kratos
-python scripts/init_selected.py wargame_sim
-```
-
-See `repos.manifest.json` for pinned commit SHAs, resource footprints, and notes on incomplete or docs-only repositories (`WarAgent`, `generative_agents`, `ray`, `MSx`, `DroneSwarmGPT`).

@@ -1,0 +1,9 @@
+{
+  "profile": "low_ram_16gb",
+  "simulation_only": true,
+  "require_hitl_for_kinetic": true,
+  "max_velocity_mps": 2.0,
+  "max_altitude_delta_m": 3.0,
+  "max_position_step_m": 25.0,
+  "max_concurrent_simulators": 1
+}

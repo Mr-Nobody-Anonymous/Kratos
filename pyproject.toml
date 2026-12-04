@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kratos-embodied"
+version = "0.1.0"
+description = "Standalone low-RAM embodied robotics, drone swarm, autopilot, and tactical simulation suite uniting all 20 Kratos repositories."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+embodied = ["mavsdk>=2.0", "pymavlink>=2.4"]
+sim = ["gymnasium>=0.29", "numpy>=1.26"]
+neural = ["torch>=2.2", "timm>=0.9", "transformers>=4.40"]
+distributed = ["ray>=2.9"]
+
+[project.scripts]
+kratos = "kratos_embodied.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
