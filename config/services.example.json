@@ -1,0 +1,21 @@
+{
+  "bridges": {
+    "airsim": {
+      "url": "http://127.0.0.1:8091/rpc",
+      "token_env": "KRATOS_BRIDGE_TOKEN",
+      "allow_commands": false,
+      "isolation": "container_internal_no_devices"
+    },
+    "nav2": {
+      "url": "http://127.0.0.1:8092/rpc",
+      "token_env": "KRATOS_NAV2_BRIDGE_TOKEN",
+      "allow_commands": false,
+      "isolation": "container_internal_no_devices"
+    }
+  },
+  "llm": {
+    "url": "http://127.0.0.1:8001/v1/chat/completions",
+    "model": "SET_TO_YOUR_INSTALLED_LOCAL_MODEL",
+    "token_env": "KRATOS_LOCAL_MODEL_TOKEN"
+  }
+}

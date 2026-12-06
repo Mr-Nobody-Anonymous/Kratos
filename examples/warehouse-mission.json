@@ -1,0 +1,15 @@
+{
+  "spec": {
+    "name": "Warehouse inspection and return",
+    "backend": "builtin_grid",
+    "frame": "grid_enu_m",
+    "width": 20,
+    "height": 16,
+    "start": [1, 1],
+    "waypoints": [[16, 12], [1, 1]],
+    "obstacles": [[9, 2], [9, 3], [9, 4], [9, 5], [9, 6], [9, 8], [9, 9], [9, 10], [9, 11], [9, 12]],
+    "battery": 100,
+    "reserve": 15,
+    "velocity_mps": 1
+  }
+}

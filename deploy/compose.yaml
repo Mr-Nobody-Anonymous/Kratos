@@ -1,0 +1,61 @@
+services:
+  lab:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs: [/tmp:size=64m,mode=1777]
+    pids_limit: 128
+    mem_limit: 1g
+    cpus: 2
+    environment:
+      KRATOS_BOOTSTRAP_TOKEN: ${KRATOS_BOOTSTRAP_TOKEN:?Export a random bootstrap token of at least 32 characters}
+      KRATOS_PUBLIC_ORIGIN: https://localhost:8443
+    volumes:
+      - mission_data:/data
+      - ../AirSim:/sources/AirSim:ro
+      - ../PX4-Autopilot:/sources/PX4-Autopilot:ro
+      - ../ardupilot:/sources/ardupilot:ro
+      - ../ardupilot_gazebo:/sources/ardupilot_gazebo:ro
+      - ../navigation2:/sources/navigation2:ro
+      - ../ros2_control:/sources/ros2_control:ro
+      - ../linorobot2:/sources/linorobot2:ro
+      - ../rbot:/sources/rbot:ro
+      - ../embodied-drone-agents:/sources/embodied-drone-agents:ro
+      - ../LLM-Based-mobile-robot-path-planning:/sources/LLM-Based-mobile-robot-path-planning:ro
+      - ../multi-agentic-drone:/sources/multi-agentic-drone:ro
+      - ../SMART-LLM:/sources/SMART-LLM:ro
+      - ../DroneSwarmGPT:/sources/DroneSwarmGPT:ro
+      - ../MSx:/sources/MSx:ro
+      - ../panopticon:/sources/panopticon:ro
+      - ../snowglobe:/sources/snowglobe:ro
+      - ../WargamesAI:/sources/WargamesAI:ro
+      - ../WarAgent:/sources/WarAgent:ro
+      - ../generative_agents:/sources/generative_agents:ro
+      - ../ray:/sources/ray:ro
+      - ../config:/sources/config:ro
+    networks: [private]
+    restart: unless-stopped
+  gateway:
+    image: caddy:2-alpine
+    ports: ["127.0.0.1:8443:8443"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    tmpfs: [/tmp:size=16m]
+    networks: [private]
+    depends_on: [lab]
+    restart: unless-stopped
+networks:
+  private:
+    internal: true
+volumes:
+  mission_data:
+  caddy_data:
+  caddy_config:
