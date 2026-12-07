@@ -9,17 +9,42 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ['3.10', '3.11', '3.12']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: ${{ matrix.python-version }}
       - name: Install editable package
-        run: pip install -e .
-      - name: Run unit tests
+        run: python -m pip install -e .
+      - name: Run unit and HTTP integration tests
         run: python -m unittest discover -s tests -v
-      - name: CLI smoke check
+      - name: CLI smoke checks
         run: |
+          kratos --version
           kratos catalog
           kratos tools
-          kratos plan --mission "Survey valley"
+          kratos doctor
+          kratos plan --mission "Inspect warehouse"
+          kratos op preview --file examples/warehouse-mission.json
+          kratos op integrations
+          kratos op operation_catalog
+          kratos op metrics
+          python -m kratos_embodied.sidecar --help
+          kratos op maps
+          kratos op fleet_plan --file examples/fleet-crossing.json
+      - name: Build wheel and verify packaged dashboard assets
+        run: |
+          python -m pip wheel --no-deps --wheel-dir .cache/wheels .
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          wheel = next(Path('.cache/wheels').glob('kratos_embodied-*.whl'))
+          with ZipFile(wheel) as archive:
+              for module in ('services', 'drivers', 'sidecar', 'fleet_runtime', 'perception', 'experiments', 'security', 'maintenance'):
+                  assert f'kratos_embodied/{module}.py' in archive.namelist(), module
+              for name in ('index.html', 'style.css', 'app.js'):
+                  assert f'kratos_embodied/web/{name}' in archive.namelist(), name
+          PY

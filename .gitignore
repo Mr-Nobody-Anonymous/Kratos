@@ -4,3 +4,18 @@ __pycache__/
 .env
 *.log
 *.jfif
+
+# Local mission data and development tooling
+.cache/
+.kratos/
+node_modules/
+*.sqlite3
+*.sqlite3-*
+*.egg-info/
+/build/
+/dist/
+.ruff_cache/
+
+# Operator credentials and local integration settings
+.secrets/
+config/services.local.json

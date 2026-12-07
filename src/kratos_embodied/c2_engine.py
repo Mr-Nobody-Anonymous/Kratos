@@ -5,8 +5,9 @@ from __future__ import annotations
 import ast
 import json
 import math
-from pathlib import Path
+import re
 import subprocess
+from pathlib import Path
 from typing import Any
 
 
@@ -69,16 +70,22 @@ class PanopticonCOPParser:
         return sorted(p.stem for p in scen_dir.glob("*.json"))
 
     def parse(self, repo_path: Path | None, scenario: str = "default_scenario") -> dict[str, Any]:
+        if not isinstance(scenario, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,100}(?:\.json)?", scenario):
+            raise ValueError("scenario must be a simple scenario name, not a path")
         if repo_path is None:
             return {"loaded": False, "reason": "panopticon repo not found locally"}
         scen_dir = repo_path / "gym" / "blade" / "scenarios"
         target = scen_dir / (scenario if scenario.endswith(".json") else f"{scenario}.json")
+        if target.is_symlink() or not target.resolve().is_relative_to(scen_dir.resolve()):
+            raise ValueError("Scenario symlinks are not allowed")
         if not target.is_file():
             return {
                 "loaded": False,
                 "reason": f"Scenario '{scenario}' not found in {scen_dir}",
                 "available_scenarios": self.list_scenarios(repo_path),
             }
+        if target.stat().st_size > 10_000_000:
+            raise ValueError("Scenario exceeds 10 MB")
         raw = json.loads(target.read_text(encoding="utf-8"))
         sc = raw.get("currentScenario") or raw
         sides = [

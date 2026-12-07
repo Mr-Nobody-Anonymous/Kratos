@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kratos-embodied"
-version = "0.1.0"
+version = "0.5.0"
 description = "Standalone low-RAM embodied robotics, drone swarm, autopilot, and tactical simulation suite uniting all 20 Kratos repositories."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -12,6 +12,8 @@ license = { text = "MIT" }
 dependencies = []
 
 [project.optional-dependencies]
+airsim = ["airsim>=1.8", "msgpack-rpc-python>=0.4"]
+# rclpy/nav2 messages must be installed through a compatible ROS 2 distribution.
 embodied = ["mavsdk>=2.0", "pymavlink>=2.4"]
 sim = ["gymnasium>=0.29", "numpy>=1.26"]
 neural = ["torch>=2.2", "timm>=0.9", "transformers>=4.40"]
@@ -22,3 +24,6 @@ kratos = "kratos_embodied.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+kratos_embodied = ["web/*.html", "web/*.css", "web/*.js"]
